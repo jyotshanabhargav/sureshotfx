@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SURESHOTFX VIP - Precision Trading Signals</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0a0a;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #000 0%, #1a1a1a 100%);
+            padding: 15px 0;
+            border-bottom: 2px solid #FFD700;
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            backdrop-filter: blur(10px);
+        }
+
+        .logo-section {
+            text-align: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+            transition: transform 0.3s;
+        }
+
+        .logo:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #1a1a1a 0%, #000 100%);
+            padding: 100px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 50% 50%, rgba(255, 215, 0, 0.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 4em;
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.5)); }
+            to { filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.8)); }
+        }
+
+        .hero-tagline {
+            font-size: 1.8em;
+            color: #FFD700;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2em;
+            color: #ccc;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            line-height: 1.6;
+        }
+
+        /* CTA Buttons */
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 18px 45px;
+            font-size: 1.2em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: bold;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            color: #000;
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.4);
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(255, 215, 0, 0.6);
+        }
+
+        .btn-whatsapp {
+            background: linear-gradient(135deg, #25D366 0%, #1fb855 100%);
+            color: #fff;
+            box-shadow: 0 10px 30px rgba(37, 211, 102, 0.4);
+        }
+
+        .btn-whatsapp:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(37, 211, 102, 0.6);
+        }
+
+        .btn-telegram {
+            background: linear-gradient(135deg, #0088cc 0%, #006699 100%);
+            color: #fff;
+            box-shadow: 0 10px 30px rgba(0, 136, 204, 0.4);
+        }
+
+        .btn-telegram:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 136, 204, 0.6);
+        }
+
+        /* Floating Buttons */
+        .floating-btns {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .float-btn {
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2em;
+            text-decoration: none;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+            transition: all 0.3s;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .float-btn:hover {
+            transform: scale(1.2);
+            animation: none;
+        }
+
+        .float-whatsapp {
+            background: linear-gradient(135deg, #25D366 0%, #1fb855 100%);
+        }
+
+        .float-telegram {
+            background: linear-gradient(135deg, #0088cc 0%, #006699 100%);
+        }
+
+        /* Info Cards Section */
+        .info-section {
+            padding: 80px 20px;
+            background: #0a0a0a;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3em;
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 60px;
+            font-weight: bold;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .info-card {
+            background: linear-gradient(135deg, #1a1a1a 0%, #0d0d0d 100%);
+            padding: 40px;
+            border-radius: 20px;
+            border: 2px solid transparent;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .info-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.1) 0%, transparent 100%);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .info-card:hover {
+            border-color: #FFD700;
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(255, 215, 0, 0.3);
+        }
+
+        .info-card:hover::before {
+            opacity: 1;
+        }
+
+        .card-icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .card-title {
+            font-size: 1.8em;
+            color: #FFD700;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .card-text {
+            color: #ccc;
+            line-height: 1.7;
+            font-size: 1.1em;
+        }
+
+        /* Features Grid */
+        .features-section {
+            padding: 80px 20px;
+            background: linear-gradient(135deg, #000 0%, #1a1a1a 100%);
+        }
+
+        .feature-box {
+            background: rgba(255, 215, 0, 0.05);
+            border-left: 5px solid #FFD700;
+            padding: 30px;
+            margin: 20px 0;
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+
+        .feature-box:hover {
+            background: rgba(255, 215, 0, 0.1);
+            transform: translateX(10px);
+        }
+
+        .feature-box h4 {
+            color: #FFD700;
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+
+        .feature-box p {
+            color: #ddd;
+            line-height: 1.6;
+        }
+
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .feature-list li {
+            padding: 15px 20px;
+            background: rgba(255, 215, 0, 0.05);
+            margin: 10px 0;
+            border-radius: 10px;
+            border-left: 4px solid #FFD700;
+            transition: all 0.3s;
+        }
+
+        .feature-list li:hover {
+            background: rgba(255, 215, 0, 0.15);
+            transform: translateX(5px);
+        }
+
+        /* Results Section */
+        .results-section {
+            padding: 80px 20px;
+            background: #0a0a0a;
+        }
+
+        .results-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .result-card {
+            background: #1a1a1a;
+            border: 3px solid #FFD700;
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .result-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 50px rgba(255, 215, 0, 0.4);
+        }
+
+        .result-card img {
+            width: 100%;
+            height: auto;
+            max-height: 400px;
+            object-fit: contain;
+            background: #000;
+        }
+
+        .profit-banner {
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            padding: 50px;
+            border-radius: 25px;
+            text-align: center;
+            margin-top: 40px;
+            box-shadow: 0 15px 50px rgba(255, 215, 0, 0.4);
+        }
+
+        .profit-banner h3 {
+            font-size: 3em;
+            color: #000;
+            margin-bottom: 15px;
+        }
+
+        .profit-banner p {
+            font-size: 1.4em;
+            color: #1a1a1a;
+            font-weight: 600;
+        }
+
+        /* Join Form */
+        .join-section {
+            padding: 80px 20px;
+            background: linear-gradient(135deg, #1a1a1a 0%, #000 100%);
+        }
+
+        .form-wrapper {
+            max-width: 600px;
+            margin: 0 auto;
+            background: rgba(255, 215, 0, 0.05);
+            padding: 50px;
+            border-radius: 25px;
+            border: 2px solid #FFD700;
+            box-shadow: 0 20px 60px rgba(255, 215, 0, 0.2);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #FFD700;
+            font-weight: bold;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            background: rgba(0, 0, 0, 0.5);
+            color: #fff;
+            border-radius: 10px;
+            font-size: 1em;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #FFD700;
+            background: rgba(0, 0, 0, 0.7);
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.2);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            color: #000;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.4em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.4s;
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.4);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(255, 215, 0, 0.6);
+        }
+
+        /* Footer */
+        footer {
+            background: #000;
+            padding: 40px 20px;
+            text-align: center;
+            border-top: 2px solid #FFD700;
+        }
+
+        footer p {
+            color: #888;
+            margin: 10px 0;
+        }
+
+        footer a {
+            color: #FFD700;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        footer a:hover {
+            color: #FFA500;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5em; }
+            .hero-tagline { font-size: 1.3em; }
+            .section-title { font-size: 2em; }
+            .logo { width: 80px; height: 80px; }
+            .form-wrapper { padding: 30px 20px; }
+            .profit-banner h3 { font-size: 2em; }
+            .floating-btns { right: 10px; bottom: 10px; }
+            .float-btn { width: 55px; height: 55px; font-size: 1.6em; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Buttons -->
+    <div class="floating-btns">
+        <a href="https://wa.me/916350256741?text=Hello" class="float-btn float-whatsapp" target="_blank">💬</a>
+        <a href="https://t.me/+1gkJXEVJUhQ5NDZl" class="float-btn float-telegram" target="_blank">✈️</a>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="logo-section">
+            <img src="https://i.ibb.co/NdqGdSPF/Whats-App-Image-2026-02-08-at-11-55-38-AM.jpg" class="logo" alt="SURESHOTFX Logo">
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>🔥 SURESHOT FX VIP</h1>
+            <p class="hero-tagline">Where Strategy Meets Consistency</p>
+            <p class="hero-subtitle">Join India's most trusted Forex & Crypto trading community. Get premium signals, live analysis, and trade with confidence.</p>
+            
+            <div class="cta-buttons">
+                <a href="https://wa.me/916350256741?text=Hello" class="btn btn-whatsapp" target="_blank">
+                    <span>💬 WhatsApp Now</span>
+                </a>
+                <a href="https://t.me/+1gkJXEVJUhQ5NDZl" class="btn btn-telegram" target="_blank">
+                    <span>✈️ Join Telegram</span>
+                </a>
+                <a href="#join" class="btn btn-gold">
+                    <span>🚀 Join VIP</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="info-section">
+        <div class="container">
+            <h2 class="section-title">💎 Why Choose Sureshot FX VIP?</h2>
+            <div class="info-grid">
+                <div class="info-card">
+                    <span class="card-icon">👥</span>
+                    <h3 class="card-title">Trusted Community</h3>
+                    <p class="card-text">Join serious traders who value consistency over hype. Learn, share insights, and grow together.</p>
+                </div>
+                <div class="info-card">
+                    <span class="card-icon">📊</span>
+                    <h3 class="card-title">Accurate Analysis</h3>
+                    <p class="card-text">Every signal based on detailed technical analysis, market structure, and trend confirmation.</p>
+                </div>
+                <div class="info-card">
+                    <span class="card-icon">⏰</span>
+                    <h3 class="card-title">Live Updates</h3>
+                    <p class="card-text">Real-time trade signals with entry zones, stop loss, and take profit levels.</p>
+                </div>
+                <div class="info-card">
+                    <span class="card-icon">🎯</span>
+                    <h3 class="card-title">Transparent Delivery</h3>
+                    <p class="card-text">Clear explanations. Clear targets. Clear risk management. Understand every setup.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- What You Get -->
+    <section class="features-section">
+        <div class="container">
+            <h2 class="section-title">🚀 What You Get Inside VIP</h2>
+            <ul class="feature-list">
+                <li>📈 <strong>Premium Forex Signals</strong> - Major Pairs, Gold, Indices</li>
+                <li>⚡ <strong>Intraday & Swing Trades</strong> - Both short-term and long-term setups</li>
+                <li>🛡️ <strong>Risk Management</strong> - Protect your capital with proven strategies</li>
+                <li>📢 <strong>Live Market Updates</strong> - During active trading sessions</li>
+                <li>📚 <strong>Educational Content</strong> - Improve your trading knowledge</li>
+                <li>💪 <strong>Supportive Community</strong> - Network with serious traders</li>
+            </ul>
+
+            <div class="feature-box" style="margin-top: 50px; text-align: center;">
+                <h4>Our Mission</h4>
+                <p style="font-size: 1.2em;">Not just to give signals — but to help you develop a trader's mindset.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results -->
+    <section class="results-section" id="results">
+        <div class="results-container">
+            <h2 class="section-title">🏆 Proven Results</h2>
+            <div class="results-grid">
+                <div class="result-card">
+                    <img src="https://i.ibb.co/G4Wgx0yB/Whats-App-Image-2026-02-08-at-11-55-39-AM-1.jpg" alt="Trading Results">
+                </div>
+                <div class="result-card">
+                    <img src="https://i.ibb.co/pjwGphV1/Whats-App-Image-2026-02-08-at-11-55-40-AM.jpg" alt="Platform Interface">
+                </div>
+            </div>
+            <div class="profit-banner">
+                <h3>💰 $24,571.74 PROFIT</h3>
+                <p>Real results from real traders using our premium signals!</p>
+                <div style="margin-top: 30px;">
+                    <a href="https://wa.me/916350256741?text=Hello" class="btn btn-whatsapp" target="_blank" style="margin: 10px;">
+                        <span>💬 Get Started</span>
+                    </a>
+                    <a href="https://t.me/+1gkJXEVJUhQ5NDZl" class="btn btn-telegram" target="_blank" style="margin: 10px;">
+                        <span>✈️ Join Channel</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trade Smarter -->
+    <section class="features-section">
+        <div class="container">
+            <h2 class="section-title">📈 Trade Smarter, Not Harder</h2>
+            <div class="feature-box">
+                <h4>We Focus On:</h4>
+                <ul class="feature-list">
+                    <li>✔ High-probability setups</li>
+                    <li>✔ Controlled risk management</li>
+                    <li>✔ Consistent performance over time</li>
+                </ul>
+                <p style="text-align: center; margin-top: 30px; font-size: 1.3em; color: #FFD700; font-weight: bold;">Because in trading, discipline beats luck.</p>
+            </div>
+
+            <div class="feature-box" style="margin-top: 40px;">
+                <h4>⚠️ Transparency First</h4>
+                <p>Forex involves risk. No service can guarantee profits. What we promise: dedicated analysis, structured setups, and continuous improvement to help you trade with an edge.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Join Form -->
+    <section class="join-section" id="join">
+        <div class="container">
+            <h2 class="section-title">⭐ Join Sureshot FX VIP Today</h2>
+            <div class="form-wrapper">
+                <form id="vipForm">
+                    <div class="form-group">
+                        <label>Full Name *</label>
+                        <input type="text" id="name" required placeholder="Enter your name">
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address *</label>
+                        <input type="email" id="email" required placeholder="your@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number *</label>
+                        <input type="tel" id="phone" required placeholder="+91 XXXXX XXXXX">
+                    </div>
+                    <div class="form-group">
+                        <label>Trading Experience</label>
+                        <select id="experience">
+                            <option value="">Select level</option>
+                            <option value="beginner">Beginner</option>
+                            <option value="intermediate">Intermediate</option>
+                            <option value="advanced">Advanced</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Interested In</label>
+                        <select id="interest">
+                            <option value="">Select type</option>
+                            <option value="forex">Forex Trading</option>
+                            <option value="crypto">Crypto Trading</option>
+                            <option value="both">Both</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="submit-btn">🚀 Join VIP Now!</button>
+                </form>
+            </div>
+            <p style="text-align: center; margin-top: 40px; font-size: 1.3em; color: #FFD700;">Precision in Every Pip 💎</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p style="color: #FFD700; font-size: 1.2em; font-weight: bold;">SURESHOT FX VIP</p>
+        <p>&copy; 2026 All Rights Reserved | Precision in Every Pip</p>
+        <div style="margin-top: 20px;">
+            <a href="https://wa.me/916350256741?text=Hello" target="_blank">💬 WhatsApp</a>
+            <a href="https://t.me/+1gkJXEVJUhQ5NDZl" target="_blank">✈️ Telegram</a>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('vipForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const email = document.getElementById('email').value;
+            const message = `Hello! I want to join SURESHOT FX VIP.%0A%0AName: ${name}%0APhone: ${phone}%0AEmail: ${email}`;
+            window.open(`https://wa.me/916350256741?text=${message}`, '_blank');
+            alert('Redirecting to WhatsApp...');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
